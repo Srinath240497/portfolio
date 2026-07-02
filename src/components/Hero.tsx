@@ -7,6 +7,7 @@ import Image from "next/image";
 import Link from "next/link";
 import profilePhoto from "@/data/srinath.jpg";
 import { profile } from "@/data/profile";
+import { trackResumeDownload } from "@/lib/analytics/client";
 import { cn } from "@/lib/utils";
 
 function LinkedInIcon() {
@@ -40,9 +41,10 @@ interface ButtonLinkProps {
   variant: "primary" | "secondary";
   children: ReactNode;
   download?: string;
+  onClick?: () => void;
 }
 
-function ButtonLink({ href, variant, children, download }: ButtonLinkProps) {
+function ButtonLink({ href, variant, children, download, onClick }: ButtonLinkProps) {
   const isExternal = href.startsWith("http") || href.startsWith("mailto:");
 
   const className = cn(
@@ -57,6 +59,7 @@ function ButtonLink({ href, variant, children, download }: ButtonLinkProps) {
       <a
         href={href}
         className={className}
+        onClick={onClick}
         {...(download ? { download } : {})}
         {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       >
@@ -157,6 +160,7 @@ export function Hero() {
                 href={profile.resumePath}
                 variant="secondary"
                 download="Srinath-Resume.pdf"
+                onClick={trackResumeDownload}
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download resume
